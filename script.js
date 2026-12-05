@@ -6,36 +6,31 @@ fetch("events.json")
 
     return response.json();
   })
-  .then((events) => {
-    const list = document.querySelector("#starred");
+  .then((entries) => {
+    const list = document.querySelector("#entries");
     const status = document.querySelector("#status");
 
     if (
-      !Array.isArray(events) ||
-      !events.every(
-        (event) =>
-          event &&
-          typeof event.name === "string" &&
-          typeof event.starred === "string",
-      )
+      !Array.isArray(entries) ||
+      !entries.every((entry) => typeof entry === "string")
     ) {
-      throw new TypeError("Starred repository data has an invalid format");
+      throw new TypeError("Log entry data has an invalid format");
     }
 
-    events.forEach((event) => {
+    entries.forEach((entry) => {
       const item = document.createElement("li");
-      item.textContent = `${event.name} — starred ${event.starred}`;
+      item.textContent = entry;
       list.appendChild(item);
     });
 
-    status.textContent = events.length
-      ? `Loaded ${events.length} starred repositories.`
-      : "No starred repositories found.";
+    status.textContent = entries.length
+      ? `Loaded ${entries.length} entries.`
+      : "No entries found.";
   })
   .catch((error) => {
-    console.error("Could not load starred repositories:", error);
+    console.error("Could not load log entries:", error);
     document.querySelector("#status").textContent =
-      "Unable to load starred repositories. Please try again later.";
+      "Unable to load entries. Please try again later.";
   });
 
 const musicButton = document.querySelector("#music-toggle");
