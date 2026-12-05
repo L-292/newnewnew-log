@@ -1,11 +1,22 @@
 body {
   font-family: sans-serif;
-  margin: 2rem;
+  min-height: 100vh;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 ul {
   list-style: none;
   padding: 0;
+  width: 100%;
+  max-width: 32rem;
+  box-sizing: border-box;
 }
 
 li {
