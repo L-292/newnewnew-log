@@ -28,3 +28,102 @@ li {
   padding: 0.5rem 0;
   border-bottom: 1px solid #ddd;
 }
+
+button {
+  padding: 0.65rem 1rem;
+  border: 1px solid #617833;
+  border-radius: 0.75rem;
+  background: #f7fbdf;
+  color: #26310c;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #edf5c3;
+}
+
+button:focus-visible {
+  outline: 3px solid #26310c;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.game {
+  width: 100%;
+  max-width: 38rem;
+  box-sizing: border-box;
+  margin: 1rem 0;
+  padding: 1.5rem;
+  border: 1px solid rgba(83, 104, 25, 0.35);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 0.5rem 1.5rem rgba(65, 81, 24, 0.12);
+}
+
+.game h2 {
+  margin-top: 0;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.game-card {
+  padding: 1rem;
+  border: 1px solid rgba(83, 104, 25, 0.2);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.game-card h3,
+.game-card p {
+  margin: 0.5rem 0;
+}
+
+.game-character {
+  font-size: 2.5rem;
+}
+
+.game-card progress {
+  width: 100%;
+  height: 1rem;
+}
+
+#hero-health-bar {
+  accent-color: #5b9a58;
+}
+
+#slime-health-bar {
+  accent-color: #e87979;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.game-message {
+  min-height: 3em;
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 32rem) {
+  .game {
+    padding: 1rem;
+  }
+
+  .game-board {
+    grid-template-columns: 1fr;
+  }
+}
