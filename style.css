@@ -23,3 +23,22 @@ li {
   padding: 0.5rem 0;
   border-bottom: 1px solid #ddd;
 }
+
+button {
+  padding: 0.65rem 1rem;
+  border: 1px solid #536819;
+  border-radius: 0.5rem;
+  background: #f7fbdf;
+  color: #26310c;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f0f7c7;
+}
+
+button:focus-visible {
+  outline: 3px solid #26310c;
+  outline-offset: 3px;
+}
